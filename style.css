@@ -36,13 +36,20 @@ a:focus-visible, button:focus-visible { outline: 2px solid #3468d4; outline-offs
 h1 { font-size: clamp(39px, 4vw, 60px); font-weight: 700; line-height: 1.06; letter-spacing: -.035em; }
 h2 { margin-top: 10px; font-size: clamp(24px, 2.75vw, 38px); font-weight: 300; line-height: 1.13; letter-spacing: -.025em; }
 
-/* AVISO DE PUBLICACIÓN · ESTÉTICA SOBRIA */
+/* BANNER DE PUBLICACIÓN · DOS COLUMNAS SIN SOLAPAMIENTO
+   El contador ocupa las dos filas del grid. El texto permanece
+   siempre en la columna izquierda y se adapta al espacio real.
+   En pantallas estrechas se utiliza una sola columna.
+*/
 .publication-notice {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  column-gap: 32px;
-  row-gap: 18px;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  grid-template-areas:
+    "heading counter"
+    "description counter";
+  column-gap: clamp(24px, 2.5vw, 42px);
+  row-gap: 15px;
+  align-items: start;
   margin-top: 35px;
   padding: 28px 35px 30px;
   background: #0e0e0e;
@@ -50,7 +57,10 @@ h2 { margin-top: 10px; font-size: clamp(24px, 2.75vw, 38px); font-weight: 300; l
   border: 1px solid #2b2b2b;
 }
 
-.notice-heading { min-width: 0; }
+.notice-heading {
+  grid-area: heading;
+  min-width: 0;
+}
 
 .notice-eyebrow {
   margin-bottom: 11px;
@@ -69,21 +79,36 @@ h2 { margin-top: 10px; font-size: clamp(24px, 2.75vw, 38px); font-weight: 300; l
   letter-spacing: -.035em;
 }
 
+.notice-description {
+  grid-area: description;
+  min-width: 0;
+  max-width: 100%;
+  font-size: clamp(18px, 1.22vw, 21px);
+  line-height: 1.42;
+  font-weight: 350;
+  color: #dedede;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+.notice-description strong { color: #fff; font-weight: 700; }
+
 .notice-counter {
+  grid-area: counter;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-self: stretch;
   min-width: 0;
-  padding: 12px 0 12px 30px;
+  padding-left: 30px;
   border-left: 1px solid #494949;
-  /* Ajuste óptico: el párrafo ocupa una segunda fila del aviso. */
-  transform: translateY(23px);
+  /* Sin transform ni posiciones manuales: centrado vertical real. */
 }
 
 .notice-counter-label {
   margin-bottom: 9px;
   font-size: 11px;
+  line-height: 1.35;
   font-weight: 650;
   letter-spacing: .085em;
   text-transform: uppercase;
@@ -92,7 +117,7 @@ h2 { margin-top: 10px; font-size: clamp(24px, 2.75vw, 38px); font-weight: 300; l
 
 .notice-counter-time {
   font-size: clamp(20px, 1.6vw, 27px);
-  line-height: 1.15;
+  line-height: 1.2;
   font-weight: 550;
   letter-spacing: -.025em;
   font-variant-numeric: tabular-nums;
@@ -100,32 +125,36 @@ h2 { margin-top: 10px; font-size: clamp(24px, 2.75vw, 38px); font-weight: 300; l
   white-space: nowrap;
 }
 
-.notice-description {
-  grid-column: 1 / -1;
-  font-size: clamp(18px, 1.22vw, 21px);
-  line-height: 1.42;
-  font-weight: 350;
-  color: #dedede;
-  /* Sin recorte ni puntos suspensivos: en escritorio cabe en una sola línea
-     y en pantallas pequeñas pasa naturalmente a varias. */
-}
+/* Cuando las columnas ya no caben cómodamente, el contador baja. */
+@media (max-width: 1230px) {
+  .publication-notice {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "heading"
+      "description"
+      "counter";
+    row-gap: 17px;
+    padding: 26px 30px;
+  }
 
-.notice-description strong { color: #fff; font-weight: 700; }
-
-@media (max-width: 1050px) {
-  .publication-notice { grid-template-columns: 1fr; gap: 24px; }
   .notice-counter {
-    padding: 18px 0 0;
-    transform: none;
     border-left: 0;
     border-top: 1px solid #494949;
+    padding: 19px 0 0;
   }
+
+  .notice-counter-time { white-space: normal; }
 }
 
+/* En teléfono se mantienen márgenes y tamaños legibles. */
 @media (max-width: 700px) {
-  .publication-notice { padding: 23px 22px 25px; margin-top: 29px; gap: 21px; }
+  .publication-notice {
+    padding: 23px 22px 25px;
+    margin-top: 29px;
+    row-gap: 16px;
+  }
   .notice-description { font-size: 17px; line-height: 1.5; }
-  .notice-counter-time { font-size: clamp(19px, 5vw, 23px); white-space: normal; }
+  .notice-counter-time { font-size: clamp(19px, 5vw, 23px); }
 }
 
 /* PESTAÑAS */
@@ -181,6 +210,51 @@ h2 { margin-top: 10px; font-size: clamp(24px, 2.75vw, 38px); font-weight: 300; l
   line-height: 1.25; font-weight: 600; letter-spacing: -.02em;
 }
 .project-card:hover .project-title, .student-card--linked:hover .student-name { text-decoration: underline; text-underline-offset: 4px; }
+
+/* GRILLA · INTEGRANTES DE CADA GRUPO */
+.project-item { min-width: 0; }
+.project-grid-students {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 13px;
+}
+.project-grid-students .student-project-link--grid {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  max-width: 100%;
+  color: var(--black);
+  font-size: clamp(14px, 1.08vw, 17px);
+  font-weight: 350;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.student-link-name { overflow-wrap: anywhere; }
+.project-grid-students .student-project-link--grid:hover,
+.project-grid-students .student-project-link--grid:focus-visible {
+  text-decoration: none;
+}
+.project-grid-students .student-project-link--grid:hover .student-link-name,
+.project-grid-students .student-project-link--grid:focus-visible .student-link-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.student-project-arrow {
+  flex: none;
+  color: #808080;
+  font-size: .83em;
+  line-height: 1;
+  text-decoration: none;
+  transition: color .2s ease, transform .2s var(--ease);
+}
+.student-project-link--grid:hover .student-project-arrow,
+.student-project-link--grid:focus-visible .student-project-arrow {
+  color: var(--black);
+  transform: translate(1px, -1px);
+}
 
 /* VISTA LISTA: NOMBRES CON HOVER, ENLACES PROVISIONALES AL ÍNDICE */
 .projects.list-view {
@@ -239,6 +313,32 @@ h2 { margin-top: 10px; font-size: clamp(24px, 2.75vw, 38px); font-weight: 300; l
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-thickness: 1px;
+}
+
+/* LISTA · misma flecha e interacción que la Grilla, sobre fondo oscuro. */
+.category-students .student-project-link--list {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  text-decoration: none;
+}
+.category-students .student-project-link--list .student-project-arrow {
+  color: #999;
+}
+.category-students .student-project-link--list:hover,
+.category-students .student-project-link--list:focus-visible {
+  text-decoration: none;
+}
+.category-students .student-project-link--list:hover .student-link-name,
+.category-students .student-project-link--list:focus-visible .student-link-name {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+.category-students .student-project-link--list:hover .student-project-arrow,
+.category-students .student-project-link--list:focus-visible .student-project-arrow {
+  color: #fff;
+  transform: translate(1px, -1px);
 }
 
 /* El nombre de cada estudiante, dentro de su grupo, también se subraya con hover. */

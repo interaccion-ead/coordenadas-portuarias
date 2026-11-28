@@ -214,17 +214,52 @@ function renderGrid() {
   container.className = "projects grid-view";
 
   groups.forEach(group => {
-    const card = document.createElement("a");
-    card.className = "project-card";
-    card.href = group.path;
-    card.setAttribute("aria-label", `Ver ${group.title}`);
+    // La tarjeta de grupo y los enlaces de estudiantes son hermanos:
+    // no se anidan etiquetas <a> dentro de otras etiquetas <a>.
+    const item = document.createElement("article");
+    item.className = "project-item";
 
-    card.appendChild(makePreview(group.preview, `Vista previa de ${group.title}`, "", container.dataset.previewStatus || "Visualización en proceso"));
-    const name = document.createElement("h3");
-    name.className = "project-title";
-    name.textContent = group.title;
-    card.appendChild(name);
-    container.appendChild(card);
+    const groupLink = document.createElement("a");
+    groupLink.className = "project-card";
+    groupLink.href = group.path;
+    groupLink.setAttribute("aria-label", `Ver ${group.title}`);
+    groupLink.appendChild(makePreview(
+      group.preview,
+      `Vista previa de ${group.title}`,
+      "",
+      container.dataset.previewStatus || "Visualización en proceso"
+    ));
+
+    const title = document.createElement("h3");
+    title.className = "project-title";
+    title.textContent = group.title;
+    groupLink.appendChild(title);
+    item.appendChild(groupLink);
+
+    const students = document.createElement("div");
+    students.className = "project-grid-students";
+    students.setAttribute("aria-label", `Integrantes de ${group.title}`);
+
+    group.students.forEach(student => {
+      const link = document.createElement("a");
+      link.className = "student-project-link student-project-link--grid";
+      configureStudentLink(link, student);
+
+      const name = document.createElement("span");
+      name.className = "student-link-name";
+      name.textContent = student.name;
+      link.appendChild(name);
+
+      const arrow = document.createElement("span");
+      arrow.className = "student-project-arrow";
+      arrow.textContent = "↗";
+      arrow.setAttribute("aria-hidden", "true");
+      link.appendChild(arrow);
+      students.appendChild(link);
+    });
+
+    item.appendChild(students);
+    container.appendChild(item);
   });
 }
 
@@ -293,12 +328,22 @@ function renderList() {
     names.className = "category-students";
 
     group.students.forEach(student => {
-      // Sin subrayado ni flechas por defecto; aparece al pasar el mouse.
+      // Mismos nombres y flechas que en Grilla; el subrayado aparece al hover.
       // Mientras projectUrl sea null, el clic no cambia de página.
       const link = document.createElement("a");
-      link.className = "student-project-link";
-      link.textContent = student.name;
+      link.className = "student-project-link student-project-link--list";
       configureStudentLink(link, student);
+
+      const name = document.createElement("span");
+      name.className = "student-link-name";
+      name.textContent = student.name;
+      link.appendChild(name);
+
+      const arrow = document.createElement("span");
+      arrow.className = "student-project-arrow";
+      arrow.textContent = "↗";
+      arrow.setAttribute("aria-hidden", "true");
+      link.appendChild(arrow);
       names.appendChild(link);
     });
 
