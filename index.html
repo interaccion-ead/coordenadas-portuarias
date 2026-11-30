@@ -5,8 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="Proyectos y visualizaciones del Taller de Diseño de Servicios 2026 de la e[ad] PUCV." />
   <title>Taller de Diseño de Servicios 2026</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="style.css" />
 </head>
+
 <body>
   <main class="page">
     <div>
@@ -18,30 +20,13 @@
         </section>
       </header>
 
-      <!-- AVISO: Actualizar al publicar los proyectos. -->
-      <section class="publication-notice" aria-labelledby="noticeTitle">
-        <div class="notice-heading">
-          <p class="notice-eyebrow">Sitio en desarrollo</p>
-          <h3 id="noticeTitle">Estamos preparando las visualizaciones.</h3>
-        </div>
-
-        <div class="notice-counter" role="timer" aria-live="off" aria-label="Cuenta regresiva para el 30 de noviembre de 2026">
-          <span class="notice-counter-label">Disponibles a partir del 30 de noviembre</span>
-          <span class="notice-counter-time" id="countdown">Calculando tiempo restante…</span>
-        </div>
-
-        <p class="notice-description">
-          Los proyectos del taller están en proceso. <br> Las visualizaciones interactivas estarán disponibles a partir del <strong>30 de noviembre de 2026.</strong>
-        </p>
-      </section>
-
       <nav class="view-tabs" aria-label="Cambiar vista de los grupos">
         <button type="button" class="tab-button active" id="gridBtn" aria-pressed="true">Grilla</button>
         <button type="button" class="tab-button" id="listBtn" aria-pressed="false">Lista</button>
       </nav>
 
 
-      <section id="projectsContainer" class="projects grid-view" data-preview-status="Visualización en proceso" aria-label="Proyectos por grupo"></section>
+      <section id="projectsContainer" class="projects grid-view" aria-label="Proyectos por grupo"></section>
     </div>
 
     <footer class="site-footer">

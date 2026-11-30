@@ -1,17 +1,12 @@
 "use strict";
 
 /*
-  DATOS DE LOS CUATRO GRUPOS
-  - preview (grupo): ruta opcional a imagen o GIF, desde el index principal.
-  - preview (estudiante): ruta opcional a imagen o GIF, desde la raíz del sitio.
-  - projectUrl (estudiante): enlace opcional al proyecto individual.
-  Sin imagen se muestra el aviso provisional.
-  Las 16 URL individuales permanecen desactivadas con projectUrl: null;
-  sus direcciones originales están conservadas como comentarios junto a cada estudiante.
-  Provisionalmente, los nombres sí son enlaces HTML (<a href="#">), pero
-  hacer clic NO cambia de página ni modifica la URL: muestra un aviso discreto.
-  Para publicar un enlace después: cambia null por la URL que figura comentada.
-  ATENCIÓN: los comentarios de JavaScript también son visibles para quienes visitan un sitio público.
+  CATÁLOGO DE PROYECTOS — TALLER DE DISEÑO DE SERVICIOS 2026
+  Los proyectos con URL se abren en una pestaña nueva.
+  Los estudiantes sin URL conservan un enlace provisional y un mensaje informativo.
+  Las previsualizaciones de cada grupo están en assets/previsualizaciones/por grupo/.
+  Los GIF individuales disponibles se cargan desde assets/previsualizaciones/individual/.
+  Para añadir otra previsualización, incorpora "preview" a la ficha del estudiante.
 */
 const groups = [
   {
@@ -25,29 +20,32 @@ const groups = [
     "students": [
       {
         "name": "Florencia Pimentel",
-        "projectUrl": null // projectUrl: "https://flopimentelf.github.io/visualizaci-n-F-Pimentel/" (desactivado temporalmente)
+        "projectUrl": "https://flopimentelf.github.io/visualizaci-n-F-Pimentel/"
       },
       {
         "name": "Fabián Flores",
-        "projectUrl": null // projectUrl: "https://fabianfloreses.github.io/Visualizacion_Datos_Interactiva/" (desactivado temporalmente)
+        "projectUrl": "https://fabianfloreses.github.io/Visualizacion_Datos_Interactiva/",
+        "preview": "assets/previsualizaciones/individual/FabianFlores.gif"
       },
       {
         "name": "Gloria García"
       },
       {
         "name": "Antonela Barría",
-        "projectUrl": null // projectUrl: "https://antooonelab.github.io/lecturas-del-suelo/" (desactivado temporalmente)
+        "projectUrl": "https://antooonelab.github.io/lecturas-del-suelo/"
       },
       {
-        "name": "Amanda Garviso"
+        "name": "Amanda Garviso",
+        "projectUrl": "https://amngarviso.github.io/visualizacion-web/",
+        "preview": "assets/previsualizaciones/individual/AmandaGarviso.gif"
       },
       {
         "name": "Agustina Silva",
-        "projectUrl": null // projectUrl: "https://aasc17.github.io/amplitud-barrio-puerto/" (desactivado temporalmente)
+        "projectUrl": "https://aasc17.github.io/amplitud-barrio-puerto/"
       },
       {
         "name": "Catalina González",
-        "projectUrl": null // projectUrl: "https://cataagonz.github.io/Visuzalizaci-n-amplitud---Catalina-Gonz-lez/" (desactivado temporalmente)
+        "projectUrl": "https://cataagonz.github.io/Visuzalizaci-n-amplitud---Catalina-Gonz-lez/"
       }
     ]
   },
@@ -60,29 +58,36 @@ const groups = [
     "preview": "assets/previsualizaciones/por grupo/Grupo2-U3.TDS26.gif",
     "students": [
       {
-        "name": "Matías Arce"
+        "name": "Matías Arce",
+        "projectUrl": "https://matiasarcec.github.io/visualizacionarcematias/",
+        "preview": "assets/previsualizaciones/individual/MatiasArceCordova.gif"
       },
       {
         "name": "Catalina Cabezas",
-        "projectUrl": null // projectUrl: "https://kvtari.github.io/base-visualizacion-web/" (desactivado temporalmente)
+        "projectUrl": "https://kvtari.github.io/base-visualizacion-web/"
       },
       {
         "name": "Mateo Mackay",
-        "projectUrl": null // projectUrl: "https://mmackay7exe.github.io/visualizacion_de_datos_interactiva_TDS2026_mm/" (desactivado temporalmente)
+        "projectUrl": "https://mmackay7exe.github.io/visualizacion_de_datos_interactiva_TDS2026_mm/",
+        "preview": "assets/previsualizaciones/individual/MateoMackay.gif"
       },
       {
         "name": "Sofía Rojas",
-        "projectUrl": null // projectUrl: "https://sofiarojasm01-creator.github.io/Perceocion-sonora-visualizacion-de-datos/" (desactivado temporalmente)
+        "projectUrl": "https://sofiarojasm01-creator.github.io/Perceocion-sonora-visualizacion-de-datos/"
       },
       {
-        "name": "Sofía Vera"
+        "name": "Sofía Vera",
+        "projectUrl": "https://sofia0329.github.io/percepcion-sonora-V-B.A/"
       },
       {
-        "name": "Piera Ivelic"
+        "name": "Piera Ivelic",
+        "projectUrl": "https://piera123.github.io/paisaje-sonoro/",
+        "preview": "assets/previsualizaciones/individual/PieraIvelic.gif"
       },
       {
         "name": "Francisco Daniou",
-        "projectUrl": null // projectUrl: "https://franciscodaniou.github.io/Marea-de-Resonancias/" (desactivado temporalmente)
+        "projectUrl": "https://franciscodaniou.github.io/Marea-de-Resonancias/",
+        "preview": "assets/previsualizaciones/individual/FranciscoDaniou.gif"
       }
     ]
   },
@@ -99,25 +104,28 @@ const groups = [
       },
       {
         "name": "Misael Vergara",
-        "projectUrl": null // projectUrl: "https://misver-c.github.io/Visualizaci-n-de-datos-interactiva-TDIS-2026/" (desactivado temporalmente)
+        "projectUrl": "https://misver-c.github.io/Visualizaci-n-de-datos-interactiva-TDIS-2026/"
       },
       {
-        "name": "Damián Maturana"
+        "name": "Damián Maturana",
+        "projectUrl": "https://damianmatu.github.io/Rumbos-escarpados/"
       },
       {
         "name": "Fernanda Moya",
-        "projectUrl": null // projectUrl: "https://fernanda-mlep.github.io/base-visualizacion-web/" (desactivado temporalmente)
+        "projectUrl": "https://fernanda-mlep.github.io/base-visualizacion-web/"
       },
       {
         "name": "Pascal Gratacós",
-        "projectUrl": null // projectUrl: "https://pascalgratacos.github.io/ejercicios-pascal-gratac-s/visualizacion-emocion-dificultad/" (desactivado temporalmente)
+        "projectUrl": "https://pascalgratacos.github.io/ejercicios-pascal-gratac-s/visualizacion-emocion-dificultad/",
+        "preview": "assets/previsualizaciones/individual/PascalGratacos.gif"
       },
       {
         "name": "Antonella Conley",
-        "projectUrl": null // projectUrl: "https://antoconley.github.io/Tramas-del-transito-TDS/#portada" (desactivado temporalmente)
+        "projectUrl": "https://antoconley.github.io/Tramas-del-transito-TDS/#portada"
       },
       {
-        "name": "Constanza Cruz"
+        "name": "Constanza Cruz",
+        "projectUrl": "https://cony16clark.github.io/constanzacruz-investigacion-portuaria/"
       }
     ]
   },
@@ -133,22 +141,26 @@ const groups = [
         "name": "Paz Vega Soto"
       },
       {
-        "name": "Denisse Navarro"
+        "name": "Denisse Navarro",
+        "projectUrl": "https://denissenj26.github.io/Visualizacion-de-datos-TDS/"
       },
       {
         "name": "Pedro Beltrán",
-        "projectUrl": null // projectUrl: "https://pedropablob.github.io/Visualizacion-/" (desactivado temporalmente)
+        "projectUrl": "https://pedropablob.github.io/Visualizacion-/"
       },
       {
-        "name": "Gerardo Acevedo"
+        "name": "Gerardo Acevedo",
+        "projectUrl": "https://gerardoacevedo19.github.io/Visualizacion-datos-Gerardo/",
+        "preview": "assets/previsualizaciones/individual/GerardoAcevedo.gif"
       },
       {
         "name": "Paula Rosenthal",
-        "projectUrl": null // projectUrl: "https://ead-codigo-2025.github.io/ejercicios-paurosenthal/caminar%20por%20sotomayor/" (desactivado temporalmente)
+        "projectUrl": "https://ead-codigo-2025.github.io/ejercicios-paurosenthal/caminar-por-sotomayor/"
       },
       {
         "name": "Muriel Sánchez",
-        "projectUrl": null // projectUrl: "https://murisaanchez.github.io/visualizacio-n-de-datos/" (desactivado temporalmente)
+        "projectUrl": "https://murisaanchez.github.io/visualizacio-n-de-datos/",
+        "preview": "assets/previsualizaciones/individual/MurielSanchez.gif"
       }
     ]
   }
@@ -158,10 +170,8 @@ const container = document.getElementById("projectsContainer");
 const gridBtn = document.getElementById("gridBtn");
 const listBtn = document.getElementById("listBtn");
 const studentContainer = document.getElementById("studentProjects");
-const countdownElement = document.getElementById("countdown");
-const countdownTarget = new Date("2026-11-30T00:00:00-03:00");
 
-function makePreview(previewUrl, description, prefix = "", statusText = "Visualización en proceso") {
+function makePreview(previewUrl, description, prefix = "", statusText = "Previsualización pendiente") {
   const wrapper = document.createElement("div");
   wrapper.className = "preview-frame";
 
@@ -188,26 +198,6 @@ function makePreview(previewUrl, description, prefix = "", statusText = "Visuali
   return wrapper;
 }
 
-function updateCountdown() {
-  if (!countdownElement) return;
-
-  const now = new Date();
-  const diff = countdownTarget - now;
-
-  if (diff <= 0) {
-    countdownElement.textContent = "Fecha prevista alcanzada";
-    return;
-  }
-
-  const totalMinutes = Math.floor(diff / (1000 * 60));
-  const days = Math.floor(totalMinutes / (60 * 24));
-  const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
-  const minutes = totalMinutes % 60;
-
-  countdownElement.textContent =
-    `Faltan ${days} días · ${hours} horas · ${minutes} minutos`;
-}
-
 function renderGrid() {
   if (!container) return;
   container.replaceChildren();
@@ -227,7 +217,7 @@ function renderGrid() {
       group.preview,
       `Vista previa de ${group.title}`,
       "",
-      container.dataset.previewStatus || "Visualización en proceso"
+      "Previsualización pendiente"
     ));
 
     const title = document.createElement("h3");
@@ -263,8 +253,8 @@ function renderGrid() {
   });
 }
 
-// Enlaces provisionales: son elementos <a> reales, accesibles mediante Tab y Enter.
-// Mientras projectUrl esté vacío, se puede hacer clic sin navegar a otra página.
+// Solo los proyectos sin URL conservan enlaces provisionales accesibles.
+// Los demás llevan directamente a la visualización publicada.
 let projectMessageTimeout;
 function showProjectMessage(studentName) {
   let message = document.getElementById("projectMessage");
@@ -277,7 +267,7 @@ function showProjectMessage(studentName) {
     document.body.appendChild(message);
   }
 
-  message.textContent = `La visualización de ${studentName} está en proceso.`;
+  message.textContent = `El proyecto de ${studentName} aún no tiene un enlace disponible.`;
   message.classList.add("visible");
   clearTimeout(projectMessageTimeout);
   projectMessageTimeout = setTimeout(() => {
@@ -287,7 +277,7 @@ function showProjectMessage(studentName) {
 
 function configureStudentLink(element, student) {
   if (student.projectUrl) {
-    // Cuando se publique un proyecto, se activa su enlace real sin cambiar el HTML.
+    // Enlace publicado: se utiliza tanto en la portada como en cada grupo.
     element.href = student.projectUrl;
     if (/^https?:\/\//i.test(student.projectUrl)) {
       element.target = "_blank";
@@ -329,7 +319,7 @@ function renderList() {
 
     group.students.forEach(student => {
       // Mismos nombres y flechas que en Grilla; el subrayado aparece al hover.
-      // Mientras projectUrl sea null, el clic no cambia de página.
+      // Los proyectos disponibles abren la URL proporcionada.
       const link = document.createElement("a");
       link.className = "student-project-link student-project-link--list";
       configureStudentLink(link, student);
@@ -381,11 +371,11 @@ function renderStudents() {
   group.students.forEach(student => {
     // Igual que las tarjetas de Grilla: toda la tarjeta es clicable
     // y el nombre se subraya únicamente al pasar el mouse (o enfocar con teclado).
-    // Hasta que se publiquen sus proyectos, responde al clic sin salir del grupo.
+    // Los proyectos disponibles abren su propia URL; los demás muestran un aviso.
     const card = document.createElement("a");
     card.className = "student-card student-card--linked";
     configureStudentLink(card, student);
-    card.appendChild(makePreview(student.preview, `Vista previa del proyecto de ${student.name}`, prefix, studentContainer.dataset.previewStatus || "Visualización en proceso"));
+    card.appendChild(makePreview(student.preview, `Vista previa del proyecto de ${student.name}`, prefix, "Previsualización pendiente"));
 
     const title = document.createElement("h3");
     title.className = "student-name";
@@ -450,8 +440,6 @@ if (container) {
   } else {
     renderGrid();
   }
-  updateCountdown();
-  setInterval(updateCountdown, 1000 * 30);
   gridBtn?.addEventListener("click", () => changeView("grid"));
   listBtn?.addEventListener("click", () => changeView("list"));
 }
