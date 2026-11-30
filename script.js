@@ -20,7 +20,8 @@ const groups = [
     "students": [
       {
         "name": "Florencia Pimentel",
-        "projectUrl": "https://flopimentelf.github.io/visualizaci-n-F-Pimentel/"
+        "projectUrl": "https://flopimentelf.github.io/visualizaci-n-F-Pimentel/",
+        "preview": "assets/previsualizaciones/individual/FlorenciaPimentel.gif"
       },
       {
         "name": "Fabián Flores",
@@ -28,11 +29,14 @@ const groups = [
         "preview": "assets/previsualizaciones/individual/FabianFlores.gif"
       },
       {
-        "name": "Gloria García"
+        "name": "Gloria García",
+        "projectUrl": "https://gloria-garcia.github.io/Mitades-.-/",
+        "preview": "assets/previsualizaciones/individual/GloriaGarcia.gif"
       },
       {
         "name": "Antonela Barría",
-        "projectUrl": "https://antooonelab.github.io/lecturas-del-suelo/"
+        "projectUrl": "https://antooonelab.github.io/lecturas-del-suelo/",
+        "preview": "assets/previsualizaciones/individual/AntonelaBarria.gif"
       },
       {
         "name": "Amanda Garviso",
@@ -41,11 +45,13 @@ const groups = [
       },
       {
         "name": "Agustina Silva",
-        "projectUrl": "https://aasc17.github.io/amplitud-barrio-puerto/"
+        "projectUrl": "https://aasc17.github.io/amplitud-barrio-puerto/",
+        "preview": "assets/previsualizaciones/individual/AgustinaSilva.gif"
       },
       {
         "name": "Catalina González",
-        "projectUrl": "https://cataagonz.github.io/Visuzalizaci-n-amplitud---Catalina-Gonz-lez/"
+        "projectUrl": "https://cataagonz.github.io/Visuzalizaci-n-amplitud---Catalina-Gonz-lez/",
+        "preview": "assets/previsualizaciones/individual/CatalinaGonzalez.gif"
       }
     ]
   },
@@ -64,7 +70,8 @@ const groups = [
       },
       {
         "name": "Catalina Cabezas",
-        "projectUrl": "https://kvtari.github.io/base-visualizacion-web/"
+        "projectUrl": "https://kvtari.github.io/base-visualizacion-web/",
+        "preview": "assets/previsualizaciones/individual/CatalinaCabezas.gif"
       },
       {
         "name": "Mateo Mackay",
@@ -73,11 +80,13 @@ const groups = [
       },
       {
         "name": "Sofía Rojas",
-        "projectUrl": "https://sofiarojasm01-creator.github.io/Perceocion-sonora-visualizacion-de-datos/"
+        "projectUrl": "https://sofiarojasm01-creator.github.io/Perceocion-sonora-visualizacion-de-datos/",
+        "preview": "assets/previsualizaciones/individual/SofiaRojas.gif"
       },
       {
         "name": "Sofía Vera",
-        "projectUrl": "https://sofia0329.github.io/percepcion-sonora-V-B.A/"
+        "projectUrl": "https://sofia0329.github.io/percepcion-sonora-V-B.A/",
+        "preview": "assets/previsualizaciones/individual/SofiaVera.gif"
       },
       {
         "name": "Piera Ivelic",
@@ -104,15 +113,19 @@ const groups = [
       },
       {
         "name": "Misael Vergara",
-        "projectUrl": "https://misver-c.github.io/Visualizaci-n-de-datos-interactiva-TDIS-2026/"
+        "projectUrl": "https://misver-c.github.io/Visualizaci-n-de-datos-interactiva-TDIS-2026/",
+        "preview": "assets/previsualizaciones/individual/MisaelVergara.gif"
       },
       {
         "name": "Damián Maturana",
-        "projectUrl": "https://damianmatu.github.io/Rumbos-escarpados/"
+        "projectUrl": "https://damianmatu.github.io/Rumbos-escarpados/",
+        "preview": "assets/previsualizaciones/individual/DamianMaturana.gif"
       },
       {
         "name": "Fernanda Moya",
-        "projectUrl": "https://fernanda-mlep.github.io/base-visualizacion-web/"
+        "projectUrl": "https://fernanda-mlep.github.io/base-visualizacion-web/",
+        "preview": "assets/previsualizaciones/individual/FernandaMoya.png",
+        "previewMode": "screenshot"
       },
       {
         "name": "Pascal Gratacós",
@@ -121,11 +134,14 @@ const groups = [
       },
       {
         "name": "Antonella Conley",
-        "projectUrl": "https://antoconley.github.io/Tramas-del-transito-TDS/#portada"
+        "projectUrl": "https://antoconley.github.io/Tramas-del-transito-TDS/#portada",
+        "preview": "assets/previsualizaciones/individual/AntonellaConley.gif",
+        "previewMode": "landscape"
       },
       {
         "name": "Constanza Cruz",
-        "projectUrl": "https://cony16clark.github.io/constanzacruz-investigacion-portuaria/"
+        "projectUrl": "https://cony16clark.github.io/constanzacruz-investigacion-portuaria/",
+        "preview": "assets/previsualizaciones/individual/ConstanzaCruz.gif"
       }
     ]
   },
@@ -138,15 +154,19 @@ const groups = [
     "preview": "assets/previsualizaciones/por grupo/Grupo4-U3.TDS26.gif",
     "students": [
       {
-        "name": "Paz Vega Soto"
+        "name": "Paz Vega Soto",
+        "projectUrl": "https://ppppvvss.github.io/Visualizaci-n-de-datos-interactiva-Paz-Vega-Soto/",
+        "preview": "assets/previsualizaciones/individual/PazVega.gif"
       },
       {
         "name": "Denisse Navarro",
-        "projectUrl": "https://denissenj26.github.io/Visualizacion-de-datos-TDS/"
+        "projectUrl": "https://denissenj26.github.io/Visualizacion-de-datos-TDS/",
+        "preview": "assets/previsualizaciones/individual/DenisseNavarro.gif"
       },
       {
         "name": "Pedro Beltrán",
-        "projectUrl": "https://pedropablob.github.io/Visualizacion-/"
+        "projectUrl": "https://pedropablob.github.io/Visualizacion-/",
+        "preview": "assets/previsualizaciones/individual/PedroBeltran.gif"
       },
       {
         "name": "Gerardo Acevedo",
@@ -155,7 +175,8 @@ const groups = [
       },
       {
         "name": "Paula Rosenthal",
-        "projectUrl": "https://ead-codigo-2025.github.io/ejercicios-paurosenthal/caminar-por-sotomayor/"
+        "projectUrl": "https://ead-codigo-2025.github.io/ejercicios-paurosenthal/caminar-por-sotomayor/",
+        "preview": "assets/previsualizaciones/individual/PaulaRosenthal.gif"
       },
       {
         "name": "Muriel Sánchez",
@@ -375,7 +396,12 @@ function renderStudents() {
     const card = document.createElement("a");
     card.className = "student-card student-card--linked";
     configureStudentLink(card, student);
-    card.appendChild(makePreview(student.preview, `Vista previa del proyecto de ${student.name}`, prefix, "Previsualización pendiente"));
+    const preview = makePreview(student.preview, `Vista previa del proyecto de ${student.name}`, prefix, "Previsualización pendiente");
+    // Ajustes específicos de encuadre, sin afectar al resto de las tarjetas.
+    if (student.previewMode === "landscape" || student.previewMode === "screenshot") {
+      preview.classList.add(`preview-frame--${student.previewMode}`);
+    }
+    card.appendChild(preview);
 
     const title = document.createElement("h3");
     title.className = "student-name";

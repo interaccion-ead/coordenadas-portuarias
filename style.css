@@ -82,7 +82,22 @@ h2 { margin-top: 10px; font-size: clamp(24px, 2.75vw, 38px); font-weight: 300; l
   line-height: 1.45;
   letter-spacing: .045em;
 }
+/* Las previsualizaciones de grupo mantienen el GIF completo en 16:9. */
 .preview-frame img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center center; transition: transform .55s var(--ease); }
+/* Los GIF individuales llenan el marco cuadrado sin deformarse.
+   En archivos que no son 1:1, se recortan únicamente los extremos sobrantes. */
+.students-grid .preview-frame img { object-fit: cover; object-position: center; }
+
+/* Excepciones: conservar íntegro el GIF panorámico de Antonella y la captura de Fernanda.
+   El marco permanece cuadrado para respetar la grilla, sin recortar el contenido. */
+.students-grid .preview-frame--landscape, .students-grid .preview-frame--screenshot { background: #fff; }
+.students-grid .preview-frame--landscape img, .students-grid .preview-frame--screenshot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
 .project-card:hover .preview-frame img, .student-card--linked:hover .preview-frame img { transform: none; }
 .project-card:hover .preview-frame, .student-card--linked:hover .preview-frame { border-color: #bcbcbc; }
 .project-title, .student-name {
