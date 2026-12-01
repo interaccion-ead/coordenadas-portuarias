@@ -109,7 +109,9 @@ const groups = [
     "preview": "assets/previsualizaciones/por grupo/Grupo3-U3.TDS26.gif",
     "students": [
       {
-        "name": "Franchesca Salgado"
+        "name": "Franchesca Salgado",
+        "projectUrl": "https://ead-codigo-2025.github.io/Visualizaci-n-de-datos-franchescasalgado-88/",
+        "preview": "assets/previsualizaciones/individual/FranchescaSalgado.gif"
       },
       {
         "name": "Misael Vergara",
